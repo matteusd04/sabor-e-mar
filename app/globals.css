@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-abismo: #041a1c;
+  --color-espuma: #edf1ea;
+  --color-lampiao: #f5b067;
+  --font-titulo: var(--fonte-titulo), "Arial Narrow", sans-serif;
+  --font-texto: var(--fonte-texto), system-ui, sans-serif;
+}
+
+/* Movimento reduzido ou JavaScript desligado: a página vira leitura contínua. */
+@custom-variant parado {
+  @media (prefers-reduced-motion: reduce), (scripting: none) {
+    @slot;
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-abismo);
+    color: var(--color-espuma);
+    font-family: var(--font-texto);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lampiao);
+    outline-offset: 6px;
+  }
+}
+
+/* Evita o flash do conteúdo antes de o GSAP assumir. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-anima] {
+    visibility: hidden;
+  }
+}
